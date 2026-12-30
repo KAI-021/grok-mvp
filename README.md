@@ -1,4 +1,4 @@
-# Threadline｜公开问答助手 MVP
+# 公开问答助手｜MVP 展示
 
 [打开 MVP 展示](https://kai-021.github.io/grok-mvp/)
 
@@ -18,14 +18,14 @@
 
 需要 Python 3（只用标准库）和自己的 DeepSeek 接口密钥（调用可能产生费用）。在本目录执行：
 
-PowerShell 7：
+Windows 用户可在 PowerShell 7 中运行以下命令。
 
 ```powershell
 $env:DEEPSEEK_API_KEY = Read-Host 'DeepSeek 密钥' -MaskInput
 python server.py
 ```
 
-macOS / Linux：
+macOS 或 Linux 用户可运行以下命令。
 
 ```bash
 python3 -c "import getpass,os,runpy; os.environ['DEEPSEEK_API_KEY']=getpass.getpass('DeepSeek 密钥：'); runpy.run_path('server.py',run_name='__main__')"
@@ -40,7 +40,7 @@ python3 -c "import getpass,os,runpy; os.environ['DEEPSEEK_API_KEY']=getpass.getp
 
 ## 技术说明与 P0 范围
 
-index.html 实现讨论界面，server.py 仅监听本机，使用 DeepSeek 提供推理服务。联网模式发送问题时会提交原帖、评论和相关上下文，可能产生费用。切回示例讨论将恢复离线模式。
+`index.html` 实现讨论界面，`server.py` 仅监听本机，使用 DeepSeek 提供推理服务。联网模式发送问题时会提交原帖、评论和相关上下文，可能产生费用。切回示例讨论将恢复离线模式。
 
 网页输入 → 意图分类（解释、归纳、核查、闲聊、生成、拒绝）→ 仅核查类启用 DeepSeek 联网搜索与网页读取 → 生成回答 → 检查引用与长度 → 返回页面。
 
