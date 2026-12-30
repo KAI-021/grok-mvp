@@ -1,10 +1,10 @@
-# Threadline · @grok 公开问答原型
+# Threadline｜公开问答助手 MVP
 
-[打开在线演示 · Live demo](https://kai-021.github.io/grok-mvp/)
+[打开 MVP 展示](https://kai-021.github.io/grok-mvp/)
 
-The browser demo uses fictional posts and scripted replies. Live DeepSeek Q&A requires running the local Python server with your own API key. This independent prototype does not post to X.
+点击推荐问题即可体验提问、追问和查看依据。在线展示使用虚构材料和预设回复，无需登录或配置密钥。自由提问和实时检索需要在本地启动服务。
 
-## 直接展示
+## 本地演示
 
 解压整个文件夹，双击 index.html。默认进入离线模式，无需安装 Python 或配置密钥。点击推荐问题即可发送，点击“查看依据”展开对应材料。切换案例或重新体验会清空当前对话。
 
@@ -16,22 +16,19 @@ The browser demo uses fictional posts and scripted replies. Live DeepSeek Q&A re
 
 ## 联网问答
 
-
-
-需要 Python 3（只用标准库）和自己的 DeepSeek API Key（调用可能产生费用）。在本目录执行：
+需要 Python 3（只用标准库）和自己的 DeepSeek 接口密钥（调用可能产生费用）。在本目录执行：
 
 PowerShell 7：
 
 ```powershell
-$env:DEEPSEEK_API_KEY = Read-Host 'DeepSeek API Key' -MaskInput
+$env:DEEPSEEK_API_KEY = Read-Host 'DeepSeek 密钥' -MaskInput
 python server.py
 ```
 
 macOS / Linux：
 
 ```bash
-read -rsp 'DeepSeek API Key: ' DEEPSEEK_API_KEY; export DEEPSEEK_API_KEY
-python3 server.py
+python3 -c "import getpass,os,runpy; os.environ['DEEPSEEK_API_KEY']=getpass.getpass('DeepSeek 密钥：'); runpy.run_path('server.py',run_name='__main__')"
 ```
 
 浏览器打开 http://127.0.0.1:8765
