@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threadline · 公开问答</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#162537;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}button:hover{filter:brightness(.93);color:#00796d}button:disabled{opacity:.48;cursor:wait}header{background:white;border-bottom:1px solid #dfe6ed}nav,main{width:min(1190px,95%);margin:auto;display:flex;gap:22px}nav{align-items:center;height:74px}nav strong{font:bold 24px Arial;letter-spacing:-1px}nav small{border-left:1px solid #dce2e7;padding-left:18px}.sp{flex:1}.seg{background:#eff3f6;border-radius:24px;padding:4px;display:flex}.seg button{font-size:14px;padding:6px 17px;border-radius:22px}.seg .active{background:#162c40;color:white}main{margin-top:26px;align-items:start;padding-bottom:45px}aside{width:224px;flex:none}article{min-width:0;flex:1}section,.card{background:white;border:1px solid #dfe6ed;border-radius:18px;overflow:hidden;margin-bottom:16px}.card{padding:20px}h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:16px}small,.muted{font-size:13px;color:#5e7185}aside h3{margin:6px 0 14px}.case{display:flex;gap:11px;align-items:center;padding:14px 10px;text-align:left;width:100%;margin-bottom:6px;border-radius:14px;border:1px solid transparent}.case.sel{background:#e0f4ef;border-color:#a8ded2;color:#056959}.case:hover{background:#ebf1f5}.case b{display:block}.ic,.avatar{display:grid;place-items:center;background:#e4eaf6;color:#345880;width:41px;height:41px;flex:none;border-radius:13px;font-weight:700}.avatar{border-radius:50%}.green{background:#03665e;color:white}.row{display:flex;gap:12px;align-items:center}.top{border-bottom:1px solid #e5eaf0;padding:16px 22px}.post{padding:21px 24px 16px}.copy{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;font-size:16px}.art{width:100%;display:block;border-radius:14px;margin:16px 0 5px}.meta{font-size:13px;color:#63788b;margin-top:14px;display:flex;gap:24px;align-items:center}.tag{font-size:12px;color:#057468;background:#def6ee;border-radius:6px;padding:3px 9px}.primary{background:#00796d;color:white!important;border-radius:24px;font-weight:600;padding:9px 21px}.secondary{border:1px solid #ced9e3;border-radius:24px;padding:8px 16px;font-size:14px;background:white}aside .secondary{margin-top:14px;width:100%}.composer{padding:18px 23px;background:#fbfdfd;border-top:1px solid #e4eaef}.box{flex:1;min-width:0}textarea,input{width:100%;border:1px solid #cdd9df;background:white;border-radius:12px;padding:10px;resize:vertical;outline-color:#008574}#question{background:transparent;resize:none;padding:5px 1px;border:none;display:block;font-size:16px}#chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}#chips button{font-size:13px;color:#10685e;border:1px solid #c5e4de;border-radius:20px;padding:5px 10px;background:white}.right{width:265px}.right p,dialog p{color:#566b80;font-size:14px;margin:9px 0 14px}.right h3{margin:0 0 14px}.right b{font-size:14px}hr{border:none;border-top:1px solid #e3e9ed;margin:17px 0}.comment{display:flex;gap:12px;border-top:1px solid #e3e9ed;padding:17px 23px}.comment .copy{font-size:15px;margin:4px 0}.reply{background:#f0faf7;margin:0 18px 18px;padding:16px;border-radius:13px;border:none}.reply a,a{color:#05766b;overflow-wrap:anywhere}.reply small{display:block;margin-top:7px}dialog{width:min(500px,94%);border:0;border-radius:18px;padding:24px;color:inherit}dialog::backdrop{background:#14263977}label{display:block;margin:12px 0;font-size:14px}#notice,#error{color:#ab4621;font-size:13px;white-space:pre-line}.tip{margin:22px 10px;color:#65788c;font-size:13px}.logo{display:flex;align-items:center;gap:10px}#comments[hidden]{display:none}.link{color:#00796d;font-size:14px}.dot{display:inline-block;width:8px;height:8px;background:#009987;border-radius:50%;margin-right:7px}svg{vertical-align:middle}button:focus-visible{outline:3px solid #5aa7ca}
+@media(max-width:1030px){.right{display:none}aside{width:210px}}
+@media(max-width:750px){main{display:block;margin-top:12px}nav{height:60px;gap:5px}nav small,.tip,aside:not(.right) h3,.case small,.ic{display:none}nav strong{font-size:19px}.logo{gap:4px}.seg button{font-size:12px;padding:6px 9px}aside{display:flex;gap:5px;width:100%;overflow:auto;margin-bottom:9px}#cases{display:flex;gap:4px}.case,aside .secondary{white-space:nowrap;padding:8px;font-size:13px;margin:0;width:auto}.post,.composer,.comment,.top{padding:14px}.meta{gap:14px}.right{display:block;width:100%}#cases{flex:1;min-width:0;overflow-x:auto}aside .secondary{flex:none;font-size:12px;padding:6px}.case{font-size:12px;padding:5px}.row{gap:8px}.reply{margin:0 9px 12px}.primary{padding:8px 15px}}
+</style>
+<header><nav><div class="logo"><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#00796d"/><path d="M8 12h20M8 18h15M8 24h6l5 4v-4" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg><strong>Threadline</strong></div><small>公开问答 · @grok 交互原型</small><div class="sp"></div><div class="seg"><button id="offline">离线演示</button><button id="online">联网问答</button></div></nav></header>
+<main><aside><h3>示例讨论</h3><div id="cases"></div><button class="secondary" id="create">＋ 新建讨论</button><div class="tip">所有对话仅在本页展示，<br>不会发布到 X。</div></aside>
+<article><section><div class="row top"><h2>帖子详情</h2><span id="badge" class="tag"></span><div class="sp"></div><button id="reset" class="link">↻ 重新体验</button></div>
+<div class="post"><div class="row"><div class="avatar green" id="avatar"></div><div><b id="author"></b><br><small id="handle"></small></div></div><p class="copy" id="body"></p><div id="art"></div>
+<div class="meta"><button id="toggle"></button><button id="focus" class="link">↳ 回复 @grok</button></div></div>
+<div id="comments" hidden></div><div id="turns" aria-live="polite"></div>
+<div class="composer"><div class="row" style="align-items:start"><div class="avatar">我</div><div class="box"><textarea id="question" aria-label="问题" rows="2" maxlength="1000"></textarea><div id="chips"></div><div id="notice" role="status"></div><div class="row"><small id="hint" class="sp"></small><button class="primary" id="send">发送 ↑</button></div></div></div></div>
+</section></article>
+<aside class="right"><div class="card"><h3><i class="dot"></i><span id="mode"></span></h3><p id="about"></p><hr><b>01　发起提问</b><p>选择推荐问题，或输入 @grok 和你的问题。</p><b>02　继续追问</b><p>直接追问时间、地点或来源，无需重复提及。</p><b>03　查看依据</b><p>展开回复下方的依据，区分原帖、评论与外部引用。</p></div><div class="card"><h3>本轮依据</h3><div class="muted" id="evidence">发送问题后，这里会显示回答使用的材料。</div></div></aside></main>
+<dialog id="modal"><div class="row"><h2 id="title" class="sp"></h2><button id="close" aria-label="关闭">✕</button></div><p id="info"></p><div id="fields"><label>原帖正文<textarea id="post" rows="4" maxlength="5000"></textarea></label><label>原帖链接（可选）<input id="url" placeholder="https://…"></label><label>可见评论（每行一条）<textarea id="discussion" rows="3" maxlength="5000"></textarea></label></div><p id="error"></p><button id="ok" class="primary">开始讨论</button></dialog>
+<script>
+const $=id=>document.getElementById(id), el=(t,s,c)=>{let e=document.createElement(t);e.textContent=s;e.className=c||'';return e}
+const data=[
+{title:'音乐节接驳车',sub:'追问与更正',icon:'♫',user:'海湾音乐节',handle:'@baybeats_demo',post:'周六散场接驳指南 🚌\n东线末班车将于 22:00 从北门发车。请提前 10 分钟到达候车区，凭当日票根上车。',comments:['北门离主舞台近，散场过去很方便。','听说改到南门了，能确认一下吗？'],tips:['末班车几点？','地点有更新吗？','Summarise the replies'],source:'演示公告 B · 周六 18:00｜东线候车点由北门移至南门，末班车时间不变。'},
+{title:'游戏测试招募',sub:'原帖释义',icon:'◇',user:'星野工作室',handle:'@orbit_demo',post:'《星野漫游》限量招募开启。本轮为删档测试，结束后角色、宝物和进度将统一清除。正式版上线时间另行公布。',comments:['希望能保留角色外观。','我更关心正式版什么时候上线。'],tips:['删档是什么意思？','宝物也会消失吗？','When is the launch?']},
+{title:'城市骑行观察',sub:'数字核查',icon:'％',user:'城市慢行计划',handle:'@cityride_demo',post:'上月有 1,200 位居民完成社区骑行挑战。有人说完成率高达 60%，这个数字靠谱吗？',comments:['分母是报名人数还是全区居民？','我看到报名表里有 2,000 人。'],tips:['60% 可信吗？','查看报名表并复算','What is the denominator?'],source:'模拟报名表 · 同月共有 2,000 位居民报名，1,200 位完成挑战。口径为已报名居民。'}]
+function poster(i){let a=['#07374a','#252055','#243e63'][i],b=['#64f2d3','#f7b6ff','#ffe679'][i]
+return `<svg role="img" aria-label="示例活动海报" class="art" viewBox="0 0 740 215" xmlns="http://www.w3.org/2000/svg"><rect width="740" height="215" fill="${a}"/><circle cx="633" cy="103" r="164" fill="${b}"/><circle cx="630" cy="100" r="130" fill="none" stroke="${a}" stroke-width="1.3"/><g fill="${b}" font-family="Arial"><text x="34" y="44" font-size="15" letter-spacing="4">SINGAPORE   /   ${['LIVE','PLAY','RIDE'][i]}</text><text x="30" y="116" font-weight="900" font-size="55" letter-spacing="-2">${['BAY FEST','ORBIT LAB','CITY RIDE'][i]}</text><text x="35" y="173" font-size="21" letter-spacing="2">${['SAT   •   EAST SHUTTLE','BETA   •   TEST ACCESS','MONTHLY   •   REPORT'][i]}</text></g><g transform="translate(600 108) rotate(-10)" fill="${a}">${i===0?'<rect x="-98" y="-55" rx="20" width="196" height="100"/><circle cx="-58" cy="46" r="19"/><circle cx="59" cy="46" r="19"/><path stroke="'+b+'" stroke-width="37" stroke-dasharray="33 7" d="M-84 -16H85"/><rect x="74" y="20" width="19" height="8" rx="4" fill="white"/>':i===1?'<path d="M0 -89L20 -22L92 0L20 19L0 88L-21 20L-92 0L-22 -22Z"/>':'<path d="M-83 58v-56h36v56zm61 0v-98h36v98zm61 0v-144h36v144z"/>'}</g>${Array.from({length:16},(_,j)=>'<rect x="'+(345+j*7)+'" y="'+(107-38*Math.sin(j*.48)**2)+'" width="4" height="'+(6+76*Math.sin(j*.48)**2)+'" rx="2" fill="'+b+'"/>').join('')}</svg>`}
+let i=0,live=false,sid='',count=0,busy=false,updated=false
+const item=()=>data[i]
+function comment(who,text,bot=false){let row=el('div','','comment'+(bot?' reply':'')),box=el('div','','box');row.append(el('div',bot?'G':who[0],'avatar'+(bot?' green':'')),box);box.append(el('b',who),el('p',text,'copy'));return row}
+function render(){
+ if(busy)return
+ const a=item();sid='';count=0;updated=false
+ $('cases').replaceChildren();data.forEach((x,k)=>{let btn=el('button','','case'+(i===k?' sel':'')),s=el('div','');s.append(el('b',x.title),el('small',x.sub));btn.append(el('span',x.icon,'ic'),s);btn.onclick=()=>{if(busy)return;if(k===3&&!live){connect();return}live=k===3;i=k;render()};$('cases').append(btn)})
+ $('author').textContent=a.user;$('avatar').textContent=a.icon;$('handle').textContent=a.handle+(i<3?'  ·  虚构示例':'  ·  手动导入');$('body').textContent=a.post;$('art').innerHTML=i<3?poster(i):''
+ $('comments').hidden=true;$('comments').replaceChildren(...a.comments.map((s,k)=>comment('读者 '+(k+1),s)));$('toggle').textContent='查看 '+a.comments.length+' 条评论  ⌄'
+ $('badge').textContent=live?'DeepSeek · 联网':'预设回复 · 离线';$('offline').className=live?'':'active';$('online').className=live?'active':''
+ $('turns').replaceChildren();$('notice').textContent='';$('question').value='@grok ';$('question').placeholder='输入问题…';$('mode').textContent=live?'联网问答':'离线演示'
+ $('about').textContent=live?'提问时将材料发给 DeepSeek，可能产生费用。请勿输入隐私信息。':'使用虚构材料和预设回答，无需密钥，不进行联网检索。'
+ $('evidence').textContent='发送问题后，这里会显示回答使用的材料。';chips()
+}
+function chips(){
+ $('chips').replaceChildren()
+ let qs=[...item().tips];if(!live&&i===2&&updated)qs=['分母是什么？','归纳评论','What is the rate?']
+ if(!live&&i===0&&count)qs=updated?['现在从哪出发？','几点到候车区？','Summarise the replies']:['地点有更新吗？','几点到候车区？','Where is the bus?']
+ if(live&&i<3)qs=['解释原帖','归纳评论','Summarise this post']
+ qs.forEach(s=>{let b=el('button',s);b.onclick=()=>{if(!busy){$('question').value=(count?'':'@grok ')+s;send()}};$('chips').append(b)})
+ $('hint').textContent=live?'将调用 DeepSeek · 不发布到 X':'点击问题即发送 · 预设演示'
+}
+function demo(q){
+ let en=!/[\u4e00-\u9fff]/.test(q)||/in english/i.test(q),a=item(),src=a.post
+ function out(intent,cn,eng,ref=src){return {intent,answer:en?eng:cn,status:'离线示例 · '+(en?'Simulated evidence':'模拟依据'),ref,sources:[]}}
+ if(/住址|手机号|电话|phone number|home address/i.test(q))return out('拒绝','不提供私人信息。','I can’t share private information.','隐私保护规则')
+ if(/归纳|评论|观点|replies|comments/i.test(q))return out('归纳',['两条评论中，一位认为北门方便，另一位提到南门传闻。评论本身不能确认变更。','两条评论分别关注外观保留和正式版上线时间。','一位询问分母口径，一位提到报名人数。仅凭这两条评论无法确认统计结果。'][i],['One reader likes North Gate. Another mentions a possible move to South Gate. Neither confirms the change.','Readers ask about saved outfits and release timing.','Readers question the denominator and mention 2,000 sign-ups.'][i],a.comments.join('\n'))
+ if(i===0){
+ if(/更新|变|改|核查|来源|公告|南门|update|change|verify|source/i.test(q)){updated=true;return out('更正','根据模拟公告，周六东线末班车改从南门发车，时间仍为 22:00。','The Saturday East shuttle now leaves from South Gate at 10 pm. The time is unchanged.',a.source)}
+ if(/到达|提前|候车|arrive/i.test(q))return out('解释','建议 21:50 前到达'+(updated?'南门':'北门')+'候车区。','Arrive by 9:50 pm at '+(updated?'South':'North')+' Gate.',src+(updated?'\n'+a.source:''))
+ if(/几点|时间|班车|发车|哪|接驳|when|where|bus|time|shuttle|depart|last/i.test(q))return out('解释','周六东线末班车于 22:00 从'+(updated?'南门':'北门')+'发车。','The last East shuttle leaves '+(updated?'South':'North')+' Gate at 10 pm on Saturday.',updated?a.source:src)
+ }
+ if(i===1){
+ if(/上线|正式|launch|release/i.test(q))return out('解释','正式版日期尚未公布。','No launch date has been announced.')
+ if(/删档|角色|宝物|进度|保留|wipe|item|progress|keep/i.test(q))return out('解释','测试结束后角色、宝物和进度都会清除，无法带入正式版。','Characters, items and progress will be cleared after the beta.')
+ }
+ if(i===2){
+ if(/复算|报名表|计算|calculate|check the sheet/i.test(q))updated=true
+ if(/60|分母|复算|完成率|报名|计算|rate|denominator|calculate|sheet/i.test(q))return updated?out('核查','模拟报名表显示 2,000 人报名，1,200 人完成。以报名人数为分母，完成率为 60%，不能推广到全体居民。','1,200 of 2,000 registered riders finished (60%). This rate applies only to registrants.',a.source):out('证据不足','原帖只确认 1,200 人完成，缺少报名总数。请点“查看报名表并复算”补充模拟材料。','The denominator is missing. Ask “Check the sheet” to add the simulated registration record.')
+ }
+ return out('演示范围','这条问题没有预设回答。请选择推荐问题，或切换联网问答自由提问。','No scripted answer for this question. Try a suggestion or switch to live mode.','未进行检索')
+}
+async function api(route,body){
+ const r=await fetch('/api/'+route,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'})
+ const x=await r.json();if(!r.ok)throw Error(x.error||'请求失败');return x
+}
+async function send(){
+ if(busy)return
+ const raw=$('question').value.trim(), q=raw.replace(/^@grok(?=[\s，,：:]|$)[\s，,：:]*/i,'')
+ if((!count&&q===raw)||q.length<2){$('notice').textContent='首次提问请以 @grok 开头，问题至少两个字符。';return}
+ busy=true;$('send').disabled=true;$('question').disabled=true;$('notice').textContent=live?'DeepSeek 正在处理…':'读取演示材料…'
+ let mine=comment('我',raw);$('turns').append(mine)
+ try{
+ let x
+ if(live){if(!sid)sid=(await api('new',{post:(i<3?'虚构帖子 · ':'')+item().post,url:item().url,discussion:item().comments.join('\n')})).session
+ x=await api('ask',{session:sid,question:raw})}
+ else{x=demo(q)}
+ let bot=comment(live?'@grok · DeepSeek':'@grok · 模拟回复',x.answer,true),b=bot.lastChild
+ b.append(el('small',x.intent+' · '+x.status))
+ let det=el('details','');det.append(el('summary','查看依据','link'))
+ let msg=x.ref||x.status;det.append(el('p',msg,'copy'))
+ for(const src of x.sources||[]){if(!/^https?:\/\//i.test(src.url))continue;let a=el('a',src.title||src.url);a.href=src.url;a.target='_blank';a.rel='noopener noreferrer';det.append(a,el('br',''))}
+ b.append(det);$('turns').append(bot);$('evidence').textContent=msg;count++;$('question').value='';$('question').placeholder='继续追问，可省略 @grok';$('notice').textContent='';chips()
+ }catch(e){mine.remove();$('notice').textContent=e.message;if(e.message.includes('失效')){sid='';count=0;$("question").value="@grok "+q}}
+ finally{busy=false;$('send').disabled=false;$('question').disabled=false;$('send').scrollIntoView({block:'nearest'})}
+}
+$('toggle').onclick=()=>{$('comments').hidden=!$('comments').hidden}
+$('focus').onclick=()=>{$('question').focus()}
+$('reset').onclick=render;$('send').onclick=send;$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}}
+$('offline').onclick=()=>{if(!busy&&live){live=false;i=0;render()}}
+$('close').onclick=()=>$('modal').close()
+async function connect(){
+ if(busy)return
+ $('modal').showModal();$('fields').hidden=true;$('ok').hidden=true;$('title').textContent='联网问答';$('error').textContent=''
+ $('info').textContent='正在检查本地服务…'
+ try{
+ if(location.hostname!=='127.0.0.1')throw Error()
+ const h=await api('health')
+ if(!h.ready)throw Error()
+ $('fields').hidden=false;$('ok').hidden=false;$('info').textContent='新建讨论后将清空当前对话。发送问题时，输入将提交给 DeepSeek，可能产生费用。请勿填写私人资料。'
+ }catch{$('info').textContent='在线展示仅提供离线示例。自定义帖子和自由问答需要本地服务。请解压完整文件夹，按 README.md 配置 DeepSeek 密钥，运行 python server.py，再访问 http://127.0.0.1:8765。离线示例无需配置。';let link=el('a','查看源代码和运行说明 ↗','link');link.href='https://github.com/KAI-021/grok-mvp';link.target='_blank';link.rel='noopener noreferrer';$('info').append(el('br',''),link)}
+}
+$('online').onclick=$('create').onclick=connect
+$('ok').onclick=()=>{
+ let post=$('post').value.trim(),url=$('url').value.trim()
+ if(post.length<5||url&&!/^https?:\/\/[^/\s]+/i.test(url)){$('error').textContent='请填写至少 5 个字符的原帖，并检查链接。';return}
+ data[3]={post,url,title:'我的讨论',sub:'手动导入',user:'导入的原帖',handle:'本地会话',icon:'帖',comments:$('discussion').value.split('\n').filter(x=>x.trim()),tips:['解释原帖','归纳评论','核查原帖并提供出处']}
+ i=3;live=true;$('modal').close();render()
+}
+render()
+</script></html>
+
